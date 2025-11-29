@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KAITE — AI Literacy Tutor for Middle School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤖 KAITE</h1>
+                <p class="subtitle">AI Literacy Tutor for Grades 6–8</p>
+            </div>
+            <div class="header-buttons">
+                <button id="teacherBtn" class="teacher-btn" title="Teacher Dashboard">👨‍🏫</button>
+                <button id="debugBtn" class="debug-btn" title="Debug menu (hidden)">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main App Container -->
+        <main class="app-container">
+            
+            <!-- Screen 1: Welcome & Student Name Entry -->
+            <section id="welcomeScreen" class="screen active">
+                <div class="card welcome-card">
+                    <h2>Welcome to KAITE!</h2>
+                    <p>KAITE is your AI Literacy tutor. Let's learn about artificial intelligence together.</p>
+                    
+                    <form id="nameForm">
+                        <div class="form-group">
+                            <label for="studentName">What's your name?</label>
+                            <input 
+                                type="text" 
+                                id="studentName" 
+                                placeholder="Enter your name" 
+                                required
+                                class="form-control"
+                            >
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--lg">Get Started →</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Screen 2: Topic Selection -->
+            <section id="topicScreen" class="screen">
+                <div class="card">
+                    <h2>Pick a Topic</h2>
+                    <p>What would you like to learn about today?</p>
+                    
+                    <div class="topic-buttons">
+                        <button class="topic-btn" data-topic="What is AI?">
+                            <span class="topic-emoji">🤖</span>
+                            <span class="topic-name">What is AI?</span>
+                        </button>
+                        <button class="topic-btn" data-topic="Training Data">
+                            <span class="topic-emoji">📊</span>
+                            <span class="topic-name">Training Data</span>
+                        </button>
+                        <button class="topic-btn" data-topic="Bias & Fairness">
+                            <span class="topic-emoji">⚖️</span>
+                            <span class="topic-name">Bias & Fairness</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 3: Lesson -->
+            <section id="lessonScreen" class="screen">
+                <div class="card">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 0%"></div>
+                    </div>
+                    
+                    <h2 id="lessonTitle">Lesson</h2>
+                    <div id="lessonContent" class="lesson-content"></div>
+                    
+                    <div class="button-group">
+                        <button id="startQuestionsBtn" class="btn btn--primary">Start Questions →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 4: Questions -->
+            <section id="questionsScreen" class="screen">
+                <div class="card">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    
+                    <div class="question-header">
+                        <h3 id="questionNumber">Question 1 of 6</h3>
+                        <span id="questionScore" class="score-badge">Score: 0%</span>
+                    </div>
+
+                    <div id="questionContainer">
+                        <p id="questionText" class="question-text"></p>
+                        
+                        <!-- Multiple Choice -->
+                        <div id="multipleChoice" class="question-type hidden">
+                            <div id="optionsContainer" class="options-container"></div>
+                        </div>
+
+                        <!-- Short Answer -->
+                        <div id="shortAnswer" class="question-type hidden">
+                            <textarea 
+                                id="answerText" 
+                                class="form-control" 
+                                placeholder="Type your answer here..."
+                                rows="4"
+                            ></textarea>
+                        </div>
+
+                        <!-- Reasoning -->
+                        <div id="reasoning" class="question-type hidden">
+                            <textarea 
+                                id="reasoningText" 
+                                class="form-control" 
+                                placeholder="Explain your thinking..."
+                                rows="4"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="submitAnswerBtn" class="btn btn--primary">Submit Answer</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 5: Feedback -->
+            <section id="feedbackScreen" class="screen">
+                <div class="card">
+                    <div id="feedbackContent">
+                        <!-- Dynamically populated -->
+                    </div>
+
+                    <div class="button-group">
+                        <button id="nextQuestionBtn" class="btn btn--primary">Next Question →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Screen 6: Summary -->
+            <section id="summaryScreen" class="screen">
+                <div class="card">
+                    <h2>Session Complete!</h2>
+                    
+                    <div id="summaryContent">
+                        <!-- Dynamically populated -->
+                    </div>
+
+                    <div class="button-group">
+                        <button id="restartBtn" class="btn btn--primary">Learn Another Topic →</button>
+                        <button id="exitBtn" class="btn btn--secondary">Exit</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Debug Menu (Hidden) -->
+    <div id="debugMenu" class="debug-menu hidden">
+        <div class="debug-content">
+            <h3>Debug Mode</h3>
+            <p>Start a preconfigured test session:</p>
+            <button id="runExcellentBtn" class="btn btn--primary btn--sm">Start as Excellent Student</button>
+            <button id="runAverageBtn" class="btn btn--primary btn--sm">Start as Average Student</button>
+            <button id="runPoorBtn" class="btn btn--primary btn--sm">Start as Poor Student</button>
+            <button id="closeDebugBtn" class="btn btn--secondary btn--sm">Close</button>
+        </div>
+    </div>
+
+    <!-- Teacher Login Modal -->
+    <div id="teacherModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Teacher Dashboard Access</h3>
+                <button id="closeTeacherModal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Enter the teacher password to access the student performance dashboard:</p>
+                <input type="password" id="teacherPassword" class="form-control" placeholder="Password">
+            </div>
+            <div class="modal-footer">
+                <button id="teacherLoginBtn" class="btn btn--primary">Access Dashboard</button>
+                <button id="cancelTeacherBtn" class="btn btn--secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
