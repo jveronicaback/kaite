@@ -4,7 +4,7 @@ A complete, interactive web application for teaching middle school students (Gra
 
 ### Feature 1: Teacher Dashboard
 - **Access:** Click the 👨‍🏫 button in the top-right corner
-- **Password:** `kaite2024`
+- **Password:** `kaite2025`
 - **View:** All student performance data in a professional table
 - **Export:** Download data as CSV for analysis
 - **Metrics:** Total sessions, unique students, average score
